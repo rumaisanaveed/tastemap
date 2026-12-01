@@ -24,3 +24,22 @@ export const createMockRestaurant = (overrides: Partial<Restaurant> = {}): Resta
 })
 
 export const mockRankedRestaurant = createMockRestaurant()
+
+export const mockWishlistRestaurant = createMockRestaurant({
+  _id: 'rest-2',
+  name: 'Xanders',
+  cuisine: 'Continental',
+  address: 'Tipu Sultan Road, Karachi',
+  location: {
+    type: 'Point',
+    coordinates: [67.07, 24.87],
+  },
+  price: 'expensive',
+  image: '',
+  imagePublicId: '',
+  status: 'want_to_try',
+  rating: null,
+  tags: ['brunch', 'cafe'],
+  links: [],
+  note: '',
+})
