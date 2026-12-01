@@ -1,0 +1,26 @@
+import { Restaurant } from "@/types/restaurant";
+
+export const createMockRestaurant = (overrides: Partial<Restaurant> = {}): Restaurant => ({
+  _id: 'rest-1',
+  userId: 'user-1',
+  name: 'Kolachi',
+  cuisine: 'Pakistani',
+  address: 'Do Darya, DHA Phase 8, Karachi',
+  location: {
+    type: 'Point',
+    coordinates: [67.03, 24.85], // [lng, lat]
+  },
+  price: 'moderate',
+  image: 'https://example.com/kolachi.jpg',
+  imagePublicId: 'tastemap/kolachi',
+  status: 'been',
+  rating: 5,
+  tags: ['sea-view', 'bbq'],
+  links: ['https://kolachi.com.pk'],
+  note: 'Best karahi in town',
+  createdAt: '2026-05-01T10:00:00.000Z',
+  updatedAt: '2026-05-01T10:00:00.000Z',
+  ...overrides,
+})
+
+export const mockRankedRestaurant = createMockRestaurant()
