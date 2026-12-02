@@ -1,4 +1,13 @@
+import { User } from "@/context/AuthContext";
 import { Restaurant } from "@/types/restaurant";
+
+export const mockUser: User = {
+  id: 'user-1',
+  name: 'Test User',
+  email: 'test@example.com',
+  isEmailVerified: true,
+  createdAt: '2026-01-01T00:00:00.000Z',
+}
 
 export const createMockRestaurant = (overrides: Partial<Restaurant> = {}): Restaurant => ({
   _id: 'rest-1',

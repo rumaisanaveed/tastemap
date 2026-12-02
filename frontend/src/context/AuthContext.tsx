@@ -9,7 +9,6 @@ import {
 import {
   loginUser as loginUserApi,
   registerUser,
-  verifyEmail as verifyEmailApi,
   logoutUser as logoutUserApi,
   getCurrentUser,
 } from "@/api/authApi";
@@ -30,7 +29,7 @@ interface AuthCtx {
   isLoading: boolean;
   login: (credentials: LoginResponse) => Promise<void>;
   signup: (userData: SignupResponse) => Promise<unknown>;
-  verifyEmail: (token: string) => Promise<void>;
+  // verifyEmail: (token: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -86,16 +85,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return response;
   };
 
-  const verifyEmail = useCallback(async (token: string) => {
-    const response = await verifyEmailApi(token);
+  // const verifyEmail = useCallback(async (token: string) => {
+  //   const response = await verifyEmailApi(token);
 
-    localStorage.setItem("token", response.token);
+  //   localStorage.setItem("token", response.token);
 
-    setUser({
-      ...response.user,
-      isEmailVerified: true,
-    });
-  }, []);
+  //   setUser({
+  //     ...response.user,
+  //     isEmailVerified: true,
+  //   });
+  // }, []);
 
   const logout = async () => {
     try {
@@ -114,7 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isLoading,
         login,
         signup,
-        verifyEmail,
+        // verifyEmail,
         logout,
       }}
     >

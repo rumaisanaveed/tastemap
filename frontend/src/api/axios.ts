@@ -27,7 +27,7 @@ api.interceptors.response.use(
     const publicAuthEndpoints = [
       "/auth/login",
       "/auth/register",
-      "/auth/verify-email",
+      // "/auth/verify-email",
       "/auth/resend-verification",
     ];
 
